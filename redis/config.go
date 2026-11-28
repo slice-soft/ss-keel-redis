@@ -22,6 +22,10 @@ type Config struct {
 	// Default: redis://localhost:6379
 	URL      string `keel:"redis.url,required"`
 	SkipPing bool
+	// DisableTracing turns off the OpenTelemetry span emitted per command.
+	// Spans go to the global tracer provider (set by ss-keel-otel); with no
+	// provider installed they are no-ops.
+	DisableTracing bool `keel:"redis.disable-tracing"`
 	Pool     PoolConfig
 	Logger   contracts.Logger
 }

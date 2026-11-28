@@ -32,6 +32,22 @@ The Keel CLI will:
 
 ---
 
+## 🔭 Command tracing
+
+Every Redis command emits an OpenTelemetry client span named after the
+command — `GET`, `SET` — and a pipeline emits one `pipeline` span with
+`db.operation.batch.size`. Spans are children of the request span when the
+call uses the request context, and carry `db.system=redis`,
+`db.operation.name`, `server.address` and `server.port`. Keys and values are
+never recorded. A cache miss (`redis.Nil`) is not an error. `PING` is not
+traced, so health probes do not create a trace each.
+
+The spans go to the global tracer provider, so they appear as soon as
+`ss-keel-otel` is enabled and cost nothing otherwise. Set
+`redis.disable-tracing=true` to turn them off.
+
+---
+
 ## ⚙️ Configuration
 
 ```go

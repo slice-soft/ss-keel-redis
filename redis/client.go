@@ -34,6 +34,9 @@ func New(cfg Config) (*Client, error) {
 	opts.ConnMaxLifetime = cfg.Pool.ConnMaxLifetime
 
 	rdb := redis.NewClient(opts)
+	if !cfg.DisableTracing {
+		rdb.AddHook(newTracingHook(opts))
+	}
 
 	if !cfg.SkipPing {
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)

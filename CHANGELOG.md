@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/slice-soft/ss-keel-redis/compare/v1.3.3...v1.4.0) (2026-11-28)
+
+
+### Features
+
+* OpenTelemetry span per command ([#22](https://github.com/slice-soft/ss-keel-redis/issues/22)) ([4caba99](https://github.com/slice-soft/ss-keel-redis/commit/4caba997ac6748339155e8783a6bd60009410cca))
+
 ## [1.3.3](https://github.com/slice-soft/ss-keel-redis/compare/v1.3.2...v1.3.3) (2026-05-08)
 
 

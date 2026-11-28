@@ -9,6 +9,9 @@
     "resources": [
         "redis"
     ],
+    "panel": {
+        "register": "redisClient"
+    },
     "steps": [
         {
             "type": "go_get",

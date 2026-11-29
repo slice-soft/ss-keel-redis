@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/slice-soft/ss-keel-redis/compare/v1.4.0...v1.4.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **deps:** require Go 1.25.0 ([#24](https://github.com/slice-soft/ss-keel-redis/issues/24)) ([762e4f7](https://github.com/slice-soft/ss-keel-redis/commit/762e4f73bc76c922644551f4691170657669f735))
+
 ## [1.4.0](https://github.com/slice-soft/ss-keel-redis/compare/v1.3.3...v1.4.0) (2026-11-28)
 
 

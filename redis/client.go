@@ -3,6 +3,7 @@ package redis
 import (
 	"context"
 	"fmt"
+	"net/url"
 	"time"
 
 	"github.com/redis/go-redis/v9"
@@ -27,9 +28,9 @@ func New(cfg Config) (*Client, error) {
 		return nil, fmt.Errorf("ss-keel-redis: invalid REDIS_URL: %w", err)
 	}
 
-	opts.PoolSize        = cfg.Pool.MaxActiveConns
-	opts.MinIdleConns    = cfg.Pool.MinIdleConns
-	opts.MaxIdleConns    = cfg.Pool.MaxIdleConns
+	opts.PoolSize = cfg.Pool.MaxActiveConns
+	opts.MinIdleConns = cfg.Pool.MinIdleConns
+	opts.MaxIdleConns = cfg.Pool.MaxIdleConns
 	opts.ConnMaxIdleTime = cfg.Pool.ConnMaxIdleTime
 	opts.ConnMaxLifetime = cfg.Pool.ConnMaxLifetime
 
@@ -49,7 +50,7 @@ func New(cfg Config) (*Client, error) {
 	}
 
 	if cfg.Logger != nil {
-		cfg.Logger.Info("redis connected [url=%s]", cfg.URL)
+		cfg.Logger.Info("redis connected [url=%s]", redactURL(cfg.URL))
 	}
 
 	return &Client{rdb: rdb, logger: cfg.Logger, events: make(chan contracts.PanelEvent, 256)}, nil
@@ -146,4 +147,13 @@ func (c *Client) RDB() *redis.Client {
 // Close closes the connection pool.
 func (c *Client) Close() error {
 	return c.rdb.Close()
+}
+
+// redactURL hides the password of a redis:// URL so it can be logged.
+func redactURL(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return "redis://<unparseable>"
+	}
+	return u.Redacted()
 }

@@ -3,6 +3,7 @@ package redis
 import (
 	"context"
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -219,3 +220,22 @@ func (l *testLogger) Info(format string, args ...interface{}) {
 func (l *testLogger) Warn(string, ...interface{})  {}
 func (l *testLogger) Error(string, ...interface{}) {}
 func (l *testLogger) Debug(string, ...interface{}) {}
+
+func TestNew_LogDoesNotContainThePassword(t *testing.T) {
+	mr := miniredis.RunT(t)
+	mr.RequireAuth("s3cr3t-pass")
+	log := &testLogger{}
+	client, err := New(Config{URL: "redis://:s3cr3t-pass@" + mr.Addr(), Logger: log})
+	if err != nil {
+		t.Fatalf("New returned error: %v", err)
+	}
+	defer client.Close()
+	for _, line := range log.infos {
+		if strings.Contains(line, "s3cr3t-pass") {
+			t.Fatalf("password logged: %q", line)
+		}
+	}
+	if len(log.infos) == 0 || !strings.Contains(log.infos[0], "xxxxx") {
+		t.Fatalf("expected a redacted URL, got %v", log.infos)
+	}
+}

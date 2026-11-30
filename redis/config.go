@@ -8,11 +8,11 @@ import (
 
 // PoolConfig controls the go-redis connection pool behaviour.
 type PoolConfig struct {
-	MaxActiveConns  int
-	MinIdleConns    int
-	MaxIdleConns    int
-	ConnMaxIdleTime time.Duration
-	ConnMaxLifetime time.Duration
+	MaxActiveConns  int           `keel:"redis.pool.max-active-conns"`
+	MinIdleConns    int           `keel:"redis.pool.min-idle-conns"`
+	MaxIdleConns    int           `keel:"redis.pool.max-idle-conns"`
+	ConnMaxIdleTime time.Duration `keel:"redis.pool.conn-max-idle-time"` // e.g. 5m
+	ConnMaxLifetime time.Duration `keel:"redis.pool.conn-max-lifetime"`  // e.g. 30m
 }
 
 // Config is passed to New to configure the Redis client.
@@ -26,8 +26,8 @@ type Config struct {
 	// Spans go to the global tracer provider (set by ss-keel-otel); with no
 	// provider installed they are no-ops.
 	DisableTracing bool `keel:"redis.disable-tracing"`
-	Pool     PoolConfig
-	Logger   contracts.Logger
+	Pool           PoolConfig
+	Logger         contracts.Logger
 }
 
 func (cfg *Config) withDefaults() {

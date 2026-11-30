@@ -32,6 +32,10 @@ The Keel CLI will:
 
 ---
 
+## 🔐 Credentials in logs
+
+The startup line logs the URL with the password masked (`redis://:xxxxx@host:6379`), so managed Redis URLs that embed a password do not leak into logs or the DevPanel.
+
 ## 🔭 Command tracing
 
 Every Redis command emits an OpenTelemetry client span named after the
@@ -77,7 +81,17 @@ Pool defaults applied when not overridden:
 | `ConnMaxIdleTime` | 5 min |
 | `ConnMaxLifetime` | 30 min |
 
-Override via `Config.Pool`:
+Override them in `application.properties` (the generated `setupRedis` loads them with `config.MustLoadConfig`):
+
+```properties
+redis.pool.max-active-conns=20
+redis.pool.min-idle-conns=2
+redis.pool.max-idle-conns=10
+redis.pool.conn-max-idle-time=5m
+redis.pool.conn-max-lifetime=30m
+```
+
+Or in code, via `Config.Pool`:
 
 ```go
 client, err := ssredis.New(ssredis.Config{

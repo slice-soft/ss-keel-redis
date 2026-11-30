@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0](https://github.com/slice-soft/ss-keel-redis/compare/v1.4.1...v1.5.0) (2026-11-30)
+
+
+### Features
+
+* mask the password in the connection log, pool from properties ([#26](https://github.com/slice-soft/ss-keel-redis/issues/26)) ([3f7a597](https://github.com/slice-soft/ss-keel-redis/commit/3f7a59702ddfedad10ced0edd504d7bc2446c4b7))
+
+
+### Bug Fixes
+
+* mask the password in the connection log, pool from properties ([3f7a597](https://github.com/slice-soft/ss-keel-redis/commit/3f7a59702ddfedad10ced0edd504d7bc2446c4b7))
+
 ## [1.4.1](https://github.com/slice-soft/ss-keel-redis/compare/v1.4.0...v1.4.1) (2026-11-29)
 
 

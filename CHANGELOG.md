@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/slice-soft/ss-keel-redis/compare/v1.6.0...v1.6.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** require ss-keel-core v0.17.0 ([#30](https://github.com/slice-soft/ss-keel-redis/issues/30)) ([a86d169](https://github.com/slice-soft/ss-keel-redis/commit/a86d169f066d4e2c615cd9b6923a545c63ae12df))
+
 ## [1.6.0](https://github.com/slice-soft/ss-keel-redis/compare/v1.5.0...v1.6.0) (2026-11-30)
 
 
